@@ -1,6 +1,6 @@
-const CACHE = 'kdulator-v3';
+const CACHE = 'kdulator-v4';
 const APP_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap';
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap';
 
 async function cacheFonts(cache) {
     const res = await fetch(FONT_CSS);
