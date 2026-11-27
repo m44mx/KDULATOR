@@ -1,4 +1,4 @@
-const CACHE = 'kdulator-v4';
+const CACHE = 'kdulator-v5';
 const APP_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap';
 

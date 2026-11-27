@@ -5,7 +5,7 @@
   "description": "Calculator with fee breakdown",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
