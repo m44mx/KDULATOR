@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="KDULATOR">
+    <meta name="application-name" content="KDULATOR">
+    <meta name="theme-color" content="#0b1120">
+    <title>KDULATOR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --surface-1: #131c31;
+            --surface-2: #1e293b;
+            --surface-3: #283548;
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 10px 12px 14px;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 2px 8px;
+        }
+
+        .app-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .android-badge {
+            background: rgba(16, 185, 129, 0.14);
+            color: #34d399;
+            -webkit-text-fill-color: #34d399;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            letter-spacing: 0.4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-icon-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, transform 0.1s;
+        }
+
+        .header-icon-btn:active {
+            background: var(--surface-3);
+            color: var(--text-primary);
+            transform: scale(0.94);
+        }
+
+        .display-card {
+            background: linear-gradient(145deg, #131c31 0%, #0f172a 100%);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .history-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            min-height: 22px;
+            margin-bottom: 4px;
+            overflow: hidden;
+        }
+
+        .history-text {
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-align: right;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .history-text::-webkit-scrollbar {
+            display: none;
+        }
+
+        .main-value {
+            font-family: 'Inter', sans-serif;
+            font-size: 3.15rem;
+            font-weight: 400;
+            text-align: right;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            line-height: 1.25;
+            scrollbar-width: none;
+        }
+
+        .live-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            min-height: 48px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.10);
+        }
+
+        .live-value {
+            color: var(--accent-blue);
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 400;
+            text-align: right;
+            overflow-x: auto;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        .main-value::-webkit-scrollbar {
+            display: none;
+        }
+
+        .breakdown-card {
+            display: none;
+            background-color: var(--surface-1);
+            border-radius: 18px;
+            padding: 12px 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            animation: fadeSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .breakdown-card.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .breakdown-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .breakdown-top-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+        }
+
+        .col-labels {
+            display: grid;
+            grid-template-columns: 1.45fr 1.05fr 1fr 1.2fr;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding-bottom: 5px;
+            text-align: right;
+        }
+
+        .col-labels span:first-child { text-align: left; }
+        .col-labels span:nth-child(3) { text-align: center; }
+
+        .fee-item {
+            display: grid;
+            grid-template-columns: 1.45fr 1.05fr 1fr 1.2fr;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        }
+
+        .fee-item:last-of-type { border-bottom: none; }
+
+        .fee-name {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #34d399;
+            line-height: 1.2;
+        }
+
+        .fee-rate {
+            display: block;
+            font-size: 0.8rem;
+            color: #f8fafc;
+            font-weight: 500;
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            margin-top: 2px;
+        }
+
+        .fee-base {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .adj-box {
+            width: 100%;
+            background-color: var(--bg-dark);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #fbbf24;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 6px 4px;
+            text-align: center;
+            outline: none;
+            -moz-appearance: textfield;
+        }
+
+        .adj-box::-webkit-outer-spin-button,
+        .adj-box::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .adj-box:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+
+        .adj-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        .fee-net {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .summary-footer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-label {
+            font-size: 1.04rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .summary-amount {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .key {
+            border: 1px solid var(--border-subtle);
+            border-radius: 15px;
+            height: 66px;
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            font-size: 1.68rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            background: linear-gradient(180deg, #1e293b 0%, #172033 100%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: transform 0.06s ease, background 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key:active {
+            transform: scale(0.94);
+            background: #283548;
+        }
+
+        .key-op {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+            font-size: 1.72rem;
+        }
+
+        .key-fn {
+            background: #162033;
+            color: var(--accent-blue);
+            font-size: 1.38rem;
+        }
+
+        .key-clear {
+            background: rgba(244, 63, 94, 0.15);
+            border-color: rgba(244, 63, 94, 0.3);
+            color: #fb7185;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .key-eq {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            color: #ffffff;
+            font-size: 1.9rem;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        }
+
+        .history-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .history-overlay.open {
+            display: flex;
+        }
+
+        .history-sheet {
+            background: var(--surface-1);
+            width: 100%;
+            max-width: 500px;
+            max-height: 75vh;
+            border-top-left-radius: 22px;
+            border-top-right-radius: 22px;
+            border-top: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.22s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .history-sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .history-sheet-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .history-sheet-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .clear-hist-btn {
+            background: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .close-hist-btn {
+            background: var(--surface-2);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .history-list {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 2px;
+        }
+
+        .history-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 28px 0;
+            font-size: 1rem;
+        }
+
+        .hist-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+
+        .hist-card:active {
+            border-color: var(--accent-blue);
+        }
+
+        .hist-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .hist-tag-fee {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .hist-tag-norm {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .hist-card-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+        }
+
+        .hist-expr {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+        }
+
+        .hist-res {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .hist-sub {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-height: 680px) {
+            .key { height: 54px; font-size: 1.5rem; font-weight: 400; }
+            .main-value { font-size: 2.65rem; }
+            .fee-item { padding: 5px 0; }
+        }
+
+        body:has(.breakdown-card.active) .display-card { padding: 8px 18px; }
+        body:has(.breakdown-card.active) .main-value { font-size: 2.2rem; }
+        body:has(.breakdown-card.active) .key {
+            height: clamp(44px, calc((100vh - 520px) / 5), 66px);
+            height: clamp(44px, calc((100dvh - 520px) / 5), 66px);
+        }
+    </style>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+    <div>
+        <div class="app-header">
+            <div class="app-title">
+                <span>KDULATOR</span>
+                <span class="android-badge">PRO</span>
+            </div>
+            <div class="header-actions">
+                <button class="header-icon-btn" onclick="openHistory()" title="History">🕒</button>
+                <button class="header-icon-btn" onclick="resetAdjustments()" title="Reset">↺</button>
+            </div>
+        </div>
+
+        <div class="display-card">
+            <div class="history-row">
+                <span class="history-text" id="historyDisplay"></span>
+            </div>
+            <div class="main-value" id="mainDisplay">0</div>
+            <div class="live-row" id="liveRow" aria-live="polite">
+                <span class="live-value" id="liveDisplay">—</span>
+            </div>
+        </div>
+
+        <div class="breakdown-card" id="specialPanel">
+            <div class="breakdown-top">
+                <span class="breakdown-top-title">Value: <strong id="baseAmountLabel">0</strong> ৳</span>
+            </div>
+
+            <div class="col-labels">
+                <span>Fees</span>
+                <span>Rate</span>
+                <span>Add/Sub</span>
+                <span>Net</span>
+            </div>
+
+            <div class="fee-item">
+                <div class="fee-name">১. স্ট্যাম্প<span class="fee-rate"><span class="input-val-label">0</span> × 1.5%</span></div>
+                <div class="fee-base" id="pct1">0</div>
+                <input type="number" inputmode="decimal" step="any" class="adj-box" id="adj1" value="-200" oninput="recalcSpecial(true)">
+                <div class="fee-net" id="tot1">0</div>
+            </div>
+
+            <div class="fee-item">
+                <div class="fee-name">২. রেজি ফি<span class="fee-rate"><span class="input-val-label">0</span> × 1%</span></div>
+                <div class="fee-base" id="pct2">0</div>
+                <input type="number" inputmode="decimal" step="any" class="adj-box" id="adj2" value="340" oninput="recalcSpecial(true)">
+                <div class="fee-net" id="tot2">0</div>
+            </div>
+
+            <div class="fee-item">
+                <div class="fee-name">৩. স্থানীয় কর<span class="fee-rate"><span class="input-val-label">0</span> × 3%</span></div>
+                <div class="fee-base" id="pct3">0</div>
+                <div class="adj-placeholder">—</div>
+                <div class="fee-net" id="tot3">0</div>
+            </div>
+
+            <div class="summary-footer">
+                <span class="summary-label">All:</span>
+                <span class="summary-amount"><span id="grandTotal">0</span> ৳</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="keypad-grid">
+        <button class="key key-clear" onclick="clearAll()">AC</button>
+        <button class="key key-fn" onclick="backspace()">⌫</button>
+        <button class="key key-fn" onclick="appendPercent()">%</button>
+        <button class="key key-op" onclick="appendOp('/')">÷</button>
+
+        <button class="key" onclick="appendNum('7')">7</button>
+        <button class="key" onclick="appendNum('8')">8</button>
+        <button class="key" onclick="appendNum('9')">9</button>
+        <button class="key key-op" onclick="appendOp('*')">×</button>
+
+        <button class="key" onclick="appendNum('4')">4</button>
+        <button class="key" onclick="appendNum('5')">5</button>
+        <button class="key" onclick="appendNum('6')">6</button>
+        <button class="key key-op" onclick="appendOp('-')">−</button>
+
+        <button class="key" onclick="appendNum('1')">1</button>
+        <button class="key" onclick="appendNum('2')">2</button>
+        <button class="key" onclick="appendNum('3')">3</button>
+        <button class="key key-op" onclick="appendOp('+')">+</button>
+
+        <button class="key" onclick="appendNum('00')">00</button>
+        <button class="key" onclick="appendNum('0')">0</button>
+        <button class="key" onclick="appendDot()">.</button>
+        <button class="key key-eq" onclick="handleEqual()">=</button>
+    </div>
+
+    <div class="history-overlay" id="historyOverlay" onclick="closeHistoryOutside(event)">
+        <div class="history-sheet">
+            <div class="history-sheet-header">
+                <span class="history-sheet-title">🕒 History</span>
+                <div class="history-sheet-actions">
+                    <button class="clear-hist-btn" onclick="clearHistory()">Clear All</button>
+                    <button class="close-hist-btn" onclick="closeHistory()">✕</button>
+                </div>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg">Updated!</div>
+
+    <script>
+        let expression = '';
+        let currentBaseValue = 0;
+        let currentGrandTotal = 0;
+        let justEvaluated = false;
+        let currentHistoryId = null;
+
+        const mainDisplay = document.getElementById('mainDisplay');
+        const historyDisplay = document.getElementById('historyDisplay');
+        const liveRow = document.getElementById('liveRow');
+        const liveDisplay = document.getElementById('liveDisplay');
+        const specialPanel = document.getElementById('specialPanel');
+
+        function vibrate(ms = 12) {
+            if (navigator.vibrate) {
+                try { navigator.vibrate(ms); } catch (e) {}
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved1 = localStorage.getItem('kdulator_adj1');
+            const saved2 = localStorage.getItem('kdulator_adj2');
+            if (saved1 !== null) document.getElementById('adj1').value = saved1;
+            if (saved2 !== null) document.getElementById('adj2').value = saved2;
+        });
+
+        function formatNum(num) {
+            if (isNaN(num) || !isFinite(num)) return 'Error';
+            return Number(num.toFixed(2)).toLocaleString('en-IN');
+        }
+
+        function formatGroupedExpr(expr) {
+            return expr.replace(/(\d+(?:\.\d+)?)/g, (match) => {
+                const parts = match.split('.');
+                const intFormatted = Number(parts[0]).toLocaleString('en-IN');
+                return parts.length > 1 ? `${intFormatted}.${parts[1]}` : intFormatted;
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        function updateScreen() {
+            if (expression === '') {
+                mainDisplay.textContent = '0';
+                liveDisplay.textContent = '—';
+                liveRow.style.display = 'none';
+                return;
+            }
+
+            const visual = expression.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+            mainDisplay.textContent = formatGroupedExpr(visual);
+            liveRow.style.display = 'flex';
+
+            // Preview the current arithmetic immediately while typing or editing.
+            try {
+                const completeExpr = expression.replace(/[+\-*/.]+$/, '');
+                if (!completeExpr || !/^[0-9+\-*/.()\s]+$/.test(completeExpr)) {
+                    liveDisplay.textContent = '…';
+                    return;
+                }
+                const result = Function('"use strict";return (' + completeExpr + ')')();
+                liveDisplay.textContent = Number.isFinite(result) ? formatNum(result) : '—';
+            } catch (e) {
+                liveDisplay.textContent = '…';
+            }
+        }
+
+        function closeSpecial() {
+            specialPanel.classList.remove('active');
+            currentHistoryId = null;
+        }
+
+        function appendNum(num) {
+            vibrate(10);
+            closeSpecial();
+            if (justEvaluated) {
+                expression = '';
+                justEvaluated = false;
+            }
+            const lastPart = expression.split(/[+\-*\/]/).pop();
+            if (lastPart === '0') {
+                expression = expression.slice(0, -1) + (num === '00' ? '0' : num);
+            } else if (lastPart === '' && num === '00') {
+                expression += '0';
+            } else {
+                expression += num;
+            }
+            updateScreen();
+        }
+
+        function appendDot() {
+            vibrate(10);
+            closeSpecial();
+            if (justEvaluated) {
+                expression = '0';
+                justEvaluated = false;
+            }
+            const parts = expression.split(/[\+\-\*\/]/);
+            const lastPart = parts[parts.length - 1];
+            if (!lastPart.includes('.')) {
+                expression += (lastPart === '' ? '0.' : '.');
+            }
+            updateScreen();
+        }
+
+        function appendOp(op) {
+            vibrate(12);
+            if (specialPanel.classList.contains('active')) {
+                expression = String(Number(currentGrandTotal.toFixed(6))) + op;
+                specialPanel.classList.remove('active');
+                justEvaluated = false;
+                updateScreen();
+                return;
+            }
+
+            justEvaluated = false;
+            if (expression === '') {
+                if (op === '-') expression = '-';
+                updateScreen();
+                return;
+            }
+            const lastChar = expression.slice(-1);
+            if (['+', '-', '*', '/'].includes(lastChar)) {
+                expression = expression.slice(0, -1) + op;
+            } else {
+                expression += op;
+            }
+            updateScreen();
+        }
+
+        function appendPercent() {
+            vibrate(12);
+            if (specialPanel.classList.contains('active')) {
+                expression = String(Number((currentGrandTotal / 100).toFixed(6)));
+                specialPanel.classList.remove('active');
+                justEvaluated = false;
+                updateScreen();
+                return;
+            }
+            if (expression === '') return;
+            try {
+                let val = Function('"use strict";return (' + expression + ')')();
+                if (!Number.isFinite(val)) return;
+                expression = String(Number((val / 100).toFixed(6)));
+                updateScreen();
+            } catch (e) {}
+        }
+
+        function backspace() {
+            vibrate(10);
+            closeSpecial();
+            justEvaluated = false;
+            expression = expression.slice(0, -1);
+            updateScreen();
+        }
+
+        function clearAll() {
+            vibrate(18);
+            expression = '';
+            currentBaseValue = 0;
+            currentGrandTotal = 0;
+            currentHistoryId = null;
+            justEvaluated = false;
+            historyDisplay.textContent = '';
+            specialPanel.classList.remove('active');
+            updateScreen();
+        }
+
+        function resetAdjustments() {
+            vibrate(15);
+            document.getElementById('adj1').value = -200;
+            document.getElementById('adj2').value = 340;
+            localStorage.setItem('kdulator_adj1', -200);
+            localStorage.setItem('kdulator_adj2', 340);
+            if (specialPanel.classList.contains('active')) {
+                recalcSpecial(true);
+            }
+            showToast('Default set (-200, 340)');
+        }
+
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem('kdulator_history') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveHistoryItem(item, updateExistingId = null) {
+            let list = getHistory();
+            if (updateExistingId) {
+                const idx = list.findIndex(x => x.id === updateExistingId);
+                if (idx !== -1) {
+                    list[idx] = { ...list[idx], ...item };
+                    localStorage.setItem('kdulator_history', JSON.stringify(list));
+                }
+                return;
+            }
+            list.unshift(item);
+            if (list.length > 50) list = list.slice(0, 50);
+            localStorage.setItem('kdulator_history', JSON.stringify(list));
+        }
+
+        function handleEqual() {
+            vibrate(20);
+            if (expression === '') return;
+
+            const isSingleNumber = /^-?\d+(\.\d+)?$/.test(expression);
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (isSingleNumber) {
+                const val = parseFloat(expression);
+                if (!isNaN(val)) {
+                    currentBaseValue = val;
+                    historyDisplay.textContent = '';
+                    mainDisplay.textContent = formatNum(val);
+                    liveRow.style.display = 'none';
+                    document.getElementById('baseAmountLabel').textContent = formatNum(val);
+                    document.querySelectorAll('.input-val-label').forEach(el => {
+                        el.textContent = formatNum(val);
+                    });
+                    specialPanel.classList.add('active');
+                    recalcSpecial(false);
+                    justEvaluated = true;
+
+                    currentHistoryId = Date.now();
+                    saveHistoryItem({
+                        id: currentHistoryId,
+                        type: 'fee',
+                        time: nowTime,
+                        base: val,
+                        adj1: parseFloat(document.getElementById('adj1').value) || 0,
+                        adj2: parseFloat(document.getElementById('adj2').value) || 0,
+                        grandTotal: currentGrandTotal
+                    });
+                }
+            } else {
+                specialPanel.classList.remove('active');
+                currentHistoryId = null;
+                try {
+                    let cleanExpr = expression.replace(/[\+\-\*\/]+$/, '');
+                    let visual = cleanExpr.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+                    let result = Function('"use strict";return (' + cleanExpr + ')')();
+                    if (!Number.isFinite(result)) throw new Error('not finite');
+                    historyDisplay.textContent = formatGroupedExpr(visual) + ' =';
+                    expression = String(Number(result.toFixed(6)));
+                    mainDisplay.textContent = formatNum(result);
+                    liveRow.style.display = 'none';
+                    justEvaluated = true;
+
+                    saveHistoryItem({
+                        id: Date.now(),
+                        type: 'normal',
+                        time: nowTime,
+                        expr: formatGroupedExpr(visual),
+                        result: result
+                    });
+                } catch (e) {
+                    mainDisplay.textContent = 'Error';
+                    historyDisplay.textContent = '';
+                    liveRow.style.display = 'none';
+                    expression = '';
+                }
+            }
+        }
+
+        function recalcSpecial(updateHist = false) {
+            const p1 = currentBaseValue * 0.015;
+            const p2 = currentBaseValue * 0.01;
+            const p3 = currentBaseValue * 0.03;
+
+            const val1 = document.getElementById('adj1').value;
+            const val2 = document.getElementById('adj2').value;
+
+            localStorage.setItem('kdulator_adj1', val1);
+            localStorage.setItem('kdulator_adj2', val2);
+
+            const adj1 = parseFloat(val1) || 0;
+            const adj2 = parseFloat(val2) || 0;
+
+            const t1 = p1 + adj1;
+            const t2 = p2 + adj2;
+            const t3 = p3;
+            currentGrandTotal = t1 + t2 + t3;
+
+            document.getElementById('pct1').textContent = formatNum(p1);
+            document.getElementById('pct2').textContent = formatNum(p2);
+            document.getElementById('pct3').textContent = formatNum(p3);
+
+            document.getElementById('tot1').textContent = formatNum(t1);
+            document.getElementById('tot2').textContent = formatNum(t2);
+            document.getElementById('tot3').textContent = formatNum(t3);
+
+            document.getElementById('grandTotal').textContent = formatNum(currentGrandTotal);
+
+            if (updateHist && currentHistoryId) {
+                saveHistoryItem({
+                    adj1: adj1,
+                    adj2: adj2,
+                    grandTotal: currentGrandTotal
+                }, currentHistoryId);
+            }
+        }
+
+        function openHistory() {
+            vibrate(12);
+            const list = getHistory();
+            const container = document.getElementById('historyList');
+            if (list.length === 0) {
+                container.innerHTML = '<div class="history-empty">No history yet</div>';
+            } else {
+                container.innerHTML = list.map((item, index) => {
+                    if (item.type === 'fee') {
+                        return `<div class="hist-card" onclick="restoreHistory(${index})">
+                            <div class="hist-card-top">
+                                <span class="hist-tag-fee">Fee Calc</span>
+                                <span>${item.time || ''}</span>
+                            </div>
+                            <div class="hist-card-main">
+                                <span class="hist-expr">Value: ${formatNum(item.base)} ৳</span>
+                                <span class="hist-res">All: ${formatNum(item.grandTotal)} ৳</span>
+                            </div>
+                            <div class="hist-sub">স্ট্যাম্প (${item.adj1 >= 0 ? '+' + item.adj1 : item.adj1}) • রেজি ফি (${item.adj2 >= 0 ? '+' + item.adj2 : item.adj2})</div>
+                        </div>`;
+                    } else {
+                        return `<div class="hist-card" onclick="restoreHistory(${index})">
+                            <div class="hist-card-top">
+                                <span class="hist-tag-norm">Standard</span>
+                                <span>${item.time || ''}</span>
+                            </div>
+                            <div class="hist-card-main">
+                                <span class="hist-expr">${item.expr}</span>
+                                <span class="hist-res">= ${formatNum(item.result)}</span>
+                            </div>
+                        </div>`;
+                    }
+                }).join('');
+            }
+            document.getElementById('historyOverlay').classList.add('open');
+        }
+
+        function closeHistory() {
+            vibrate(10);
+            document.getElementById('historyOverlay').classList.remove('open');
+        }
+
+        function closeHistoryOutside(e) {
+            if (e.target.id === 'historyOverlay') {
+                closeHistory();
+            }
+        }
+
+        function clearHistory() {
+            vibrate(18);
+            localStorage.removeItem('kdulator_history');
+            openHistory();
+            showToast('History cleared');
+        }
+
+        function restoreHistory(index) {
+            vibrate(15);
+            const list = getHistory();
+            const item = list[index];
+            if (!item) return;
+
+            if (item.type === 'fee') {
+                currentBaseValue = item.base;
+                expression = String(item.base);
+                document.getElementById('adj1').value = item.adj1;
+                document.getElementById('adj2').value = item.adj2;
+                historyDisplay.textContent = '';
+                mainDisplay.textContent = formatNum(item.base);
+                liveRow.style.display = 'none';
+                document.getElementById('baseAmountLabel').textContent = formatNum(item.base);
+                document.querySelectorAll('.input-val-label').forEach(el => {
+                    el.textContent = formatNum(item.base);
+                });
+                specialPanel.classList.add('active');
+                currentHistoryId = item.id;
+                recalcSpecial(false);
+                justEvaluated = true;
+            } else {
+                specialPanel.classList.remove('active');
+                currentHistoryId = null;
+                historyDisplay.textContent = item.expr + ' =';
+                expression = String(Number(item.result.toFixed(6)));
+                mainDisplay.textContent = formatNum(item.result);
+                liveRow.style.display = 'none';
+                justEvaluated = true;
+            }
+            closeHistory();
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
+        if (navigator.storage && navigator.storage.persist) {
+            navigator.storage.persist().catch(() => {});
+        }
+    </script>
+</body>
+</html>
